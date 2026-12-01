@@ -9,6 +9,8 @@ def validate(p):
         if not isinstance(p[field],str) or not p[field].strip():raise ValueError(f'Invalid {field}')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',p['id']):raise ValueError('Invalid ID')
     if p['difficulty'] not in ('Easy','Medium','Hard') or type(p['chapter']) is not int or not 0<=p['chapter']<=7:raise ValueError('Invalid difficulty or chapter')
+    if 'tags' in p and (not isinstance(p['tags'],list) or not p['tags'] or not all(isinstance(t,str) and t.strip() for t in p['tags']) or len(p['tags'])!=len(set(p['tags']))):raise ValueError('Invalid tags')
+    if 'kind' in p and p['kind']!='practice':raise ValueError('Reference metadata is not executable content')
     s=p['source'];
     if not isinstance(s,dict) or s.get('type') not in ('original','licensed') or not s.get('rights'):raise ValueError('Rights provenance required')
     if s['type']=='licensed' and (not s.get('url') or not s.get('attribution')):raise ValueError('Licensed content requires source URL and attribution')

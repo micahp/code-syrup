@@ -2,8 +2,11 @@
 import base64,json,os,time,urllib.request,urllib.parse,urllib.error,threading
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from catalog_index import load_index,native_tags,public_reference
 ROOT=Path(__file__).resolve().parent
 CAT={p['id']:p for p in json.loads((ROOT/'data/catalog.json').read_text())}
+INDEX=load_index()
+if set(CAT)&{p['id'] for p in INDEX}:raise ValueError('Duplicate native/reference IDs')
 LANG={'python':71,'javascript':63,'cpp':54,'java':62,'go':60,'ruby':72}
 SLOTS=threading.BoundedSemaphore(4)
 class JudgeError(Exception):pass
@@ -35,11 +38,12 @@ def judge(language,source,stdin):
         time.sleep(.3)
     raise JudgeError('Execution service timed out waiting for a result.')
 def public_catalog():
-    return [{**{k:v for k,v in p.items() if k!='tests'},'examples':[{'input':t['input'],'output':t['output']} for t in p['tests'] if t['public']],'testCount':len(p['tests'])} for p in CAT.values()]
+    return [{**{k:v for k,v in p.items() if k!='tests'},'examples':[{'input':t['input'],'output':t['output']} for t in p['tests'] if t['public']],'testCount':len(p['tests']),'kind':'practice','provider':'codesyrup','tags':native_tags(p)} for p in CAT.values()]+[public_reference(p) for p in INDEX]
 def normalize(s):return s.split()
 def grade(payload,runner=judge):
     pid=payload.get('id');lang=payload.get('language');code=payload.get('source');mode=payload.get('mode','run')
     if pid not in CAT or lang not in LANG or not isinstance(code,str) or not code.strip() or len(code.encode())>50000 or mode not in ('run','submit','custom'):raise ValueError('Invalid problem, language, source or execution mode.')
+    if not CAT[pid]['tests']:raise ValueError('Problem has no validated tests.')
     if mode=='custom':
         stdin=payload.get('stdin','')
         if not isinstance(stdin,str) or len(stdin.encode())>20000:raise ValueError('Custom input is too large.')
