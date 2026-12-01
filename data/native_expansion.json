@@ -1,0 +1,1806 @@
+[
+  {
+    "problem": {
+      "id": "practice-mirror-number",
+      "title": "Mirror number",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "tags": [
+        "Math"
+      ],
+      "statement": "Determine whether a signed decimal integer has identical digits when read from either direction. A negative sign makes the integer ineligible.",
+      "inputFormat": "One signed integer in canonical decimal form, absolute value at most 10^18.",
+      "outputFormat": "Print YES or NO.",
+      "hint": "Negative numbers fail; compare digits or reverse half the integer.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-palindrome-number",
+        "url": "https://leetcode.com/problems/palindrome-number/"
+      },
+      "tests": [
+        {
+          "input": "1221\n",
+          "output": "YES",
+          "public": true
+        },
+        {
+          "input": "-121\n",
+          "output": "NO",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "YES",
+          "public": false
+        },
+        {
+          "input": "10\n",
+          "output": "NO",
+          "public": false
+        },
+        {
+          "input": "123454321\n",
+          "output": "YES",
+          "public": false
+        }
+      ]
+    },
+    "solution": "s=input().strip();print('YES' if s==s[::-1] and not s.startswith('-') else 'NO')"
+  },
+  {
+    "problem": {
+      "id": "practice-roman-ledger",
+      "title": "Roman ledger",
+      "topic": "Hash Table",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "String"
+      ],
+      "statement": "Decode a valid Roman numeral using the symbols I, V, X, L, C, D and M. A symbol smaller than the following symbol is subtracted.",
+      "inputFormat": "One canonical Roman numeral representing an integer from 1 through 3999.",
+      "outputFormat": "Print the decimal value.",
+      "hint": "Scan adjacent symbol values.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-roman-to-integer",
+        "url": "https://leetcode.com/problems/roman-to-integer/"
+      },
+      "tests": [
+        {
+          "input": "MCMXCIV\n",
+          "output": "1994",
+          "public": true
+        },
+        {
+          "input": "XIV\n",
+          "output": "14",
+          "public": true
+        },
+        {
+          "input": "I\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "MMMCMXCIX\n",
+          "output": "3999",
+          "public": false
+        },
+        {
+          "input": "XLIX\n",
+          "output": "49",
+          "public": false
+        }
+      ]
+    },
+    "solution": "s=input();m=dict(zip('IVXLCDM',[1,5,10,50,100,500,1000]));print(sum(-m[c] if i+1<len(s) and m[c]<m[s[i+1]] else m[c] for i,c in enumerate(s)))"
+  },
+  {
+    "problem": {
+      "id": "practice-shared-prefix",
+      "title": "Shared label prefix",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "String",
+        "Trie"
+      ],
+      "statement": "Find the longest initial character sequence common to every product label.",
+      "inputFormat": "Line 1: n (1–1000). Next n lines: nonempty lowercase ASCII labels, length at most 100.",
+      "outputFormat": "Print the common prefix, or NONE if there is no shared first letter.",
+      "hint": "Only retain the prefix that survives each label.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-longest-common-prefix",
+        "url": "https://leetcode.com/problems/longest-common-prefix/"
+      },
+      "tests": [
+        {
+          "input": "3\nflower\nflow\nflight\n",
+          "output": "fl",
+          "public": true
+        },
+        {
+          "input": "2\ncat\ndog\n",
+          "output": "NONE",
+          "public": true
+        },
+        {
+          "input": "1\nsingle\n",
+          "output": "single",
+          "public": false
+        },
+        {
+          "input": "3\nabc\nabc\nab\n",
+          "output": "ab",
+          "public": false
+        },
+        {
+          "input": "2\na\nab\n",
+          "output": "a",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=[input() for _ in range(int(input()))];p=a[0]\nfor s in a[1:]:\n while not s.startswith(p):p=p[:-1]\nprint(p or 'NONE')"
+  },
+  {
+    "problem": {
+      "id": "practice-zero-triples",
+      "title": "Balanced triples",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "statement": "List all different value triples from distinct array positions whose sum is zero. Sort values inside each triple and order the distinct triples lexicographically.",
+      "inputFormat": "One line of 3–3000 signed integers, each magnitude at most 10^6.",
+      "outputFormat": "Print each triple on its own line, or NONE if no triple exists.",
+      "hint": "Sort once, fix the first value, and move two pointers.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-3sum",
+        "url": "https://leetcode.com/problems/3sum/"
+      },
+      "tests": [
+        {
+          "input": "-1 0 1 2 -1 -4\n",
+          "output": "-1 -1 2\n-1 0 1",
+          "public": true
+        },
+        {
+          "input": "0 0 0 0\n",
+          "output": "0 0 0",
+          "public": true
+        },
+        {
+          "input": "1 2 3\n",
+          "output": "NONE",
+          "public": false
+        },
+        {
+          "input": "-2 0 0 2 2\n",
+          "output": "-2 0 2",
+          "public": false
+        },
+        {
+          "input": "-4 -2 0 2 4\n",
+          "output": "-4 0 4\n-2 0 2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=sorted(map(int,input().split()));r=[]\nfor i,x in enumerate(a[:-2]):\n if i and x==a[i-1]:continue\n l,h=i+1,len(a)-1\n while l<h:\n  s=x+a[l]+a[h]\n  if s<0:l+=1\n  elif s>0:h-=1\n  else:\n   r.append((x,a[l],a[h]));y,z=a[l],a[h]\n   while l<h and a[l]==y:l+=1\n   while l<h and a[h]==z:h-=1\nif r:\n for t in r:print(*t)\nelse:print('NONE')"
+  },
+  {
+    "problem": {
+      "id": "practice-distinct-manifest",
+      "title": "Distinct manifest",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers"
+      ],
+      "statement": "A sorted shipment manifest repeats item IDs. Return the IDs once each while keeping their original sorted order.",
+      "inputFormat": "One line of 1–10000 nondecreasing integers.",
+      "outputFormat": "Print the distinct IDs separated by spaces.",
+      "hint": "Compare each ID to the last retained ID.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-remove-duplicates-from-sorted-array",
+        "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+      },
+      "tests": [
+        {
+          "input": "1 1 2 3 3\n",
+          "output": "1 2 3",
+          "public": true
+        },
+        {
+          "input": "7 7 7\n",
+          "output": "7",
+          "public": true
+        },
+        {
+          "input": "-3 -3 -1 0\n",
+          "output": "-3 -1 0",
+          "public": false
+        },
+        {
+          "input": "1\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "1 2 3\n",
+          "output": "1 2 3",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));print(*[x for i,x in enumerate(a) if i==0 or x!=a[i-1]])"
+  },
+  {
+    "problem": {
+      "id": "practice-grid-audit",
+      "title": "Puzzle grid audit",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Matrix"
+      ],
+      "statement": "Check a partially filled nine-by-nine number puzzle: no digit may occur twice in any row, column, or three-by-three region. Blank cells are periods. Do not attempt to solve the puzzle.",
+      "inputFormat": "Nine lines, each nine characters from 1–9 or .",
+      "outputFormat": "Print YES if all three uniqueness conditions hold, otherwise NO.",
+      "hint": "Keep separate sets for rows, columns, and regions.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-valid-sudoku",
+        "url": "https://leetcode.com/problems/valid-sudoku/"
+      },
+      "tests": [
+        {
+          "input": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n",
+          "output": "YES",
+          "public": true
+        },
+        {
+          "input": "11.......\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n",
+          "output": "NO",
+          "public": true
+        },
+        {
+          "input": "1........\n.........\n.........\n1........\n.........\n.........\n.........\n.........\n.........\n",
+          "output": "NO",
+          "public": false
+        },
+        {
+          "input": "1........\n.1.......\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n",
+          "output": "NO",
+          "public": false
+        },
+        {
+          "input": ".........\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n",
+          "output": "YES",
+          "public": false
+        }
+      ]
+    },
+    "solution": "g=[input() for _ in range(9)];seen=set();ok=True\nfor i,row in enumerate(g):\n for j,c in enumerate(row):\n  if c=='.':continue\n  k=[('r',i,c),('c',j,c),('b',i//3,j//3,c)]\n  if any(x in seen for x in k):ok=False\n  seen.update(k)\nprint('YES' if ok else 'NO')"
+  },
+  {
+    "problem": {
+      "id": "practice-missing-positive-id",
+      "title": "Missing positive ID",
+      "topic": "Array",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "statement": "Return the smallest positive integer not present in an unsorted list. The list can contain negatives, zero and duplicates. Aim for linear time and constant auxiliary space.",
+      "inputFormat": "One line of 1–100000 signed integers.",
+      "outputFormat": "Print the smallest absent positive integer.",
+      "hint": "Place each in-range value into the slot representing its value.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-first-missing-positive",
+        "url": "https://leetcode.com/problems/first-missing-positive/"
+      },
+      "tests": [
+        {
+          "input": "3 4 -1 1\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "1 2 0\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "7 8 9 11 12\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "1 1\n",
+          "output": "2",
+          "public": false
+        },
+        {
+          "input": "1 2 3\n",
+          "output": "4",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));n=len(a)\nfor i in range(n):\n while 1<=a[i]<=n and a[a[i]-1]!=a[i]:\n  j=a[i]-1;a[i],a[j]=a[j],a[i]\nprint(next((i+1 for i,x in enumerate(a) if x!=i+1),n+1))"
+  },
+  {
+    "problem": {
+      "id": "practice-retained-water",
+      "title": "Retained rainwater",
+      "topic": "Array",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Dynamic Programming",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "statement": "Each unit-width column of a landscape has a nonnegative height. After rainfall, calculate the total water held between higher columns.",
+      "inputFormat": "One line of 1–100000 nonnegative integer heights.",
+      "outputFormat": "Print the volume in unit cells.",
+      "hint": "Track the highest boundary from each end.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-trapping-rain-water",
+        "url": "https://leetcode.com/problems/trapping-rain-water/"
+      },
+      "tests": [
+        {
+          "input": "0 1 0 2 1 0 1 3 2 1 2 1\n",
+          "output": "6",
+          "public": true
+        },
+        {
+          "input": "4 2 0 3 2 5\n",
+          "output": "9",
+          "public": true
+        },
+        {
+          "input": "1 2 3\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "3 0 3\n",
+          "output": "3",
+          "public": false
+        },
+        {
+          "input": "7\n",
+          "output": "0",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));l,r=0,len(a)-1;lm=rm=ans=0\nwhile l<=r:\n if a[l]<=a[r]:lm=max(lm,a[l]);ans+=lm-a[l];l+=1\n else:rm=max(rm,a[r]);ans+=rm-a[r];r-=1\nprint(ans)"
+  },
+  {
+    "problem": {
+      "id": "practice-letter-groups",
+      "title": "Letter-group inventory",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Sorting"
+      ],
+      "statement": "Partition labels into groups that use exactly the same letter multiset. Sort labels within each group; sort groups lexicographically by their label sequences. Preserve duplicate labels.",
+      "inputFormat": "Line 1: n (1–1000). Next n lines: nonempty lowercase ASCII labels.",
+      "outputFormat": "Print each group on one line with labels separated by spaces.",
+      "hint": "Use a canonical letter signature.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-group-anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams/"
+      },
+      "tests": [
+        {
+          "input": "6\neat\ntea\ntan\nate\nnat\nbat\n",
+          "output": "ate eat tea\nbat\nnat tan",
+          "public": true
+        },
+        {
+          "input": "3\na\na\nb\n",
+          "output": "a a\nb",
+          "public": true
+        },
+        {
+          "input": "1\nabc\n",
+          "output": "abc",
+          "public": false
+        },
+        {
+          "input": "2\nab\nba\n",
+          "output": "ab ba",
+          "public": false
+        },
+        {
+          "input": "3\nab\naab\naba\n",
+          "output": "aab aba\nab",
+          "public": false
+        }
+      ]
+    },
+    "solution": "from collections import defaultdict\nd=defaultdict(list)\nfor _ in range(int(input())):\n s=input();d[''.join(sorted(s))].append(s)\nfor g in sorted(sorted(v) for v in d.values()):print(*g)"
+  },
+  {
+    "problem": {
+      "id": "practice-best-sales-segment",
+      "title": "Best sales segment",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Dynamic Programming"
+      ],
+      "statement": "Find the greatest total of a nonempty contiguous portion of a signed sales-adjustment sequence.",
+      "inputFormat": "One line of 1–100000 signed integers.",
+      "outputFormat": "Print the maximum total.",
+      "hint": "At each position decide whether to extend the previous segment.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-maximum-subarray",
+        "url": "https://leetcode.com/problems/maximum-subarray/"
+      },
+      "tests": [
+        {
+          "input": "-2 1 -3 4 -1 2 1 -5 4\n",
+          "output": "6",
+          "public": true
+        },
+        {
+          "input": "-9 -2 -4\n",
+          "output": "-2",
+          "public": true
+        },
+        {
+          "input": "1\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "0 0\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "4 5 -1 2\n",
+          "output": "10",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));cur=best=a[0]\nfor x in a[1:]:cur=max(x,cur+x);best=max(best,cur)\nprint(best)"
+  },
+  {
+    "problem": {
+      "id": "practice-spiral-scan",
+      "title": "Spiral scan",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Matrix",
+        "Simulation"
+      ],
+      "statement": "Read a rectangular grid clockwise, starting at its top-left corner, then continue inward one ring at a time.",
+      "inputFormat": "Line 1: rows and columns (1–100 each). Then that many rows of space-separated integers.",
+      "outputFormat": "Print the visitation sequence separated by spaces.",
+      "hint": "Shrink the four boundaries after traversing a side.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-spiral-matrix",
+        "url": "https://leetcode.com/problems/spiral-matrix/"
+      },
+      "tests": [
+        {
+          "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+          "output": "1 2 3 6 9 8 7 4 5",
+          "public": true
+        },
+        {
+          "input": "2 4\n1 2 3 4\n5 6 7 8\n",
+          "output": "1 2 3 4 8 7 6 5",
+          "public": true
+        },
+        {
+          "input": "1 3\n1 2 3\n",
+          "output": "1 2 3",
+          "public": false
+        },
+        {
+          "input": "3 1\n1\n2\n3\n",
+          "output": "1 2 3",
+          "public": false
+        },
+        {
+          "input": "1 1\n9\n",
+          "output": "9",
+          "public": false
+        }
+      ]
+    },
+    "solution": "r,c=map(int,input().split());a=[list(map(int,input().split())) for _ in range(r)];out=[];top=left=0;bottom=r-1;right=c-1\nwhile top<=bottom and left<=right:\n out.extend(a[top][left:right+1]);top+=1\n for i in range(top,bottom+1):out.append(a[i][right])\n right-=1\n if top<=bottom:out.extend(a[bottom][left:right+1][::-1]);bottom-=1\n if left<=right:\n  for i in range(bottom,top-1,-1):out.append(a[i][left])\n  left+=1\nprint(*out)"
+  },
+  {
+    "problem": {
+      "id": "practice-jump-route",
+      "title": "Jump route",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "statement": "At each position, the stored nonnegative integer gives the maximum number of positions a traveler may advance. Determine whether the last position can be reached from position zero.",
+      "inputFormat": "One line of 1–100000 nonnegative integers.",
+      "outputFormat": "Print YES or NO.",
+      "hint": "Maintain the farthest reachable position.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-jump-game",
+        "url": "https://leetcode.com/problems/jump-game/"
+      },
+      "tests": [
+        {
+          "input": "2 3 1 1 4\n",
+          "output": "YES",
+          "public": true
+        },
+        {
+          "input": "3 2 1 0 4\n",
+          "output": "NO",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "YES",
+          "public": false
+        },
+        {
+          "input": "0 1\n",
+          "output": "NO",
+          "public": false
+        },
+        {
+          "input": "1 0\n",
+          "output": "YES",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));far=0\nfor i,x in enumerate(a):\n if i>far:break\n far=max(far,i+x)\nprint('YES' if far>=len(a)-1 else 'NO')"
+  },
+  {
+    "problem": {
+      "id": "practice-grid-routes",
+      "title": "Grid route count",
+      "topic": "Math",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Dynamic Programming",
+        "Combinatorics"
+      ],
+      "statement": "A robot starts at the upper-left cell of a rectangular grid and must reach the lower-right cell. It can move only one cell down or right. Count distinct routes.",
+      "inputFormat": "One line: rows and columns, each 1–30.",
+      "outputFormat": "Print the exact route count.",
+      "hint": "Choose where the down steps occur or use a recurrence.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-unique-paths",
+        "url": "https://leetcode.com/problems/unique-paths/"
+      },
+      "tests": [
+        {
+          "input": "3 7\n",
+          "output": "28",
+          "public": true
+        },
+        {
+          "input": "3 2\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "1 9\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "1 1\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "4 4\n",
+          "output": "20",
+          "public": false
+        }
+      ]
+    },
+    "solution": "import math\nr,c=map(int,input().split());print(math.comb(r+c-2,r-1))"
+  },
+  {
+    "problem": {
+      "id": "practice-blocked-grid-routes",
+      "title": "Blocked route count",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "statement": "Count down/right routes from the top-left cell to the bottom-right cell of a grid where 1 marks a blocked cell and 0 marks an open one. A blocked start or destination yields zero routes.",
+      "inputFormat": "Line 1: rows columns (1–30). Then rows of space-separated 0/1 values.",
+      "outputFormat": "Print the exact count.",
+      "hint": "Update one dynamic-programming row; blocked cells erase accumulated paths.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-unique-paths-ii",
+        "url": "https://leetcode.com/problems/unique-paths-ii/"
+      },
+      "tests": [
+        {
+          "input": "3 3\n0 0 0\n0 1 0\n0 0 0\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "1 1\n1\n",
+          "output": "0",
+          "public": true
+        },
+        {
+          "input": "1 1\n0\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "2 2\n0 0\n0 1\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "2 3\n0 0 0\n0 0 0\n",
+          "output": "3",
+          "public": false
+        }
+      ]
+    },
+    "solution": "r,c=map(int,input().split());d=[0]*c;d[0]=1\nfor _ in range(r):\n for j,x in enumerate(map(int,input().split())):\n  if x:d[j]=0\n  elif j:d[j]+=d[j-1]\nprint(d[-1])"
+  },
+  {
+    "problem": {
+      "id": "practice-increment-digits",
+      "title": "Increment account digits",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Math"
+      ],
+      "statement": "An account counter is encoded as decimal digits, most significant first, without leading zeros unless it is zero. Add one and output the resulting digits.",
+      "inputFormat": "One line of 1–10000 digits separated by spaces.",
+      "outputFormat": "Print the new digits separated by spaces.",
+      "hint": "Propagate carry from the final digit.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-plus-one",
+        "url": "https://leetcode.com/problems/plus-one/"
+      },
+      "tests": [
+        {
+          "input": "1 2 3\n",
+          "output": "1 2 4",
+          "public": true
+        },
+        {
+          "input": "9 9\n",
+          "output": "1 0 0",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "8 9\n",
+          "output": "9 0",
+          "public": false
+        },
+        {
+          "input": "1 0 9 9\n",
+          "output": "1 1 0 0",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));i=len(a)-1\nwhile i>=0 and a[i]==9:a[i]=0;i-=1\nif i<0:a.insert(0,1)\nelse:a[i]+=1\nprint(*a)"
+  },
+  {
+    "problem": {
+      "id": "practice-integer-root",
+      "title": "Integer square root",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "Binary Search"
+      ],
+      "statement": "Calculate the greatest nonnegative integer whose square does not exceed the given integer.",
+      "inputFormat": "One integer x, 0 ≤ x ≤ 10^18.",
+      "outputFormat": "Print the integer square root.",
+      "hint": "Binary search for the final feasible square.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-sqrtx",
+        "url": "https://leetcode.com/problems/sqrtx/"
+      },
+      "tests": [
+        {
+          "input": "8\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "16\n",
+          "output": "4",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "1\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "999999999999999999\n",
+          "output": "999999999",
+          "public": false
+        }
+      ]
+    },
+    "solution": "n=int(input());l,h=0,n+1\nwhile h-l>1:\n m=(l+h)//2\n if m*m<=n:l=m\n else:h=m\nprint(l)"
+  },
+  {
+    "problem": {
+      "id": "practice-three-bin-sort",
+      "title": "Three-bin sort",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "statement": "Reorder a sequence containing only category codes 0, 1 and 2 in ascending order. Aim to use one pass and constant auxiliary space.",
+      "inputFormat": "One line of 1–100000 values in {0,1,2}.",
+      "outputFormat": "Print the sorted sequence.",
+      "hint": "Maintain boundaries for the three categories.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-sort-colors",
+        "url": "https://leetcode.com/problems/sort-colors/"
+      },
+      "tests": [
+        {
+          "input": "2 0 2 1 1 0\n",
+          "output": "0 0 1 1 2 2",
+          "public": true
+        },
+        {
+          "input": "2\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "1 1\n",
+          "output": "1 1",
+          "public": false
+        },
+        {
+          "input": "2 0\n",
+          "output": "0 2",
+          "public": false
+        },
+        {
+          "input": "0 1 2\n",
+          "output": "0 1 2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));l=i=0;r=len(a)-1\nwhile i<=r:\n if a[i]==0:a[l],a[i]=a[i],a[l];l+=1;i+=1\n elif a[i]==2:a[r],a[i]=a[i],a[r];r-=1\n else:i+=1\nprint(*a)"
+  },
+  {
+    "problem": {
+      "id": "practice-minimum-cover",
+      "title": "Minimum covering segment",
+      "topic": "Hash Table",
+      "difficulty": "Hard",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "statement": "Find the shortest contiguous segment of a lowercase source string that contains every character of a target string with at least its required multiplicity. If equally short segments exist, return the earliest.",
+      "inputFormat": "Two nonempty lowercase ASCII strings, source then target, lengths at most 100000.",
+      "outputFormat": "Print the segment or NONE if impossible.",
+      "hint": "Expand until the window satisfies all required counts; shrink while it remains valid.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-minimum-window-substring",
+        "url": "https://leetcode.com/problems/minimum-window-substring/"
+      },
+      "tests": [
+        {
+          "input": "adobecodebanc\nabc\n",
+          "output": "banc",
+          "public": true
+        },
+        {
+          "input": "aa\naa\n",
+          "output": "aa",
+          "public": true
+        },
+        {
+          "input": "a\naa\n",
+          "output": "NONE",
+          "public": false
+        },
+        {
+          "input": "abxxba\nab\n",
+          "output": "ab",
+          "public": false
+        },
+        {
+          "input": "aabcbc\nabc\n",
+          "output": "abc",
+          "public": false
+        }
+      ]
+    },
+    "solution": "from collections import Counter\ns,t=input(),input();need=Counter(t);missing=len(t);l=0;best=None\nfor r,c in enumerate(s):\n if need[c]>0:missing-=1\n need[c]-=1\n while missing==0:\n  if best is None or r-l+1<best[1]-best[0]:best=(l,r+1)\n  need[s[l]]+=1\n  if need[s[l]]>0:missing+=1\n  l+=1\nprint('NONE' if best is None else s[best[0]:best[1]])"
+  },
+  {
+    "problem": {
+      "id": "practice-grid-word",
+      "title": "Grid word hunt",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "String",
+        "Backtracking",
+        "Depth-First Search",
+        "Matrix"
+      ],
+      "statement": "Determine whether a word can be traced through a letter grid by moving horizontally or vertically between adjacent cells. Each cell may be used at most once in a trace.",
+      "inputFormat": "Line 1: rows columns (1–6). Then rows of lowercase letters without spaces. Final line: nonempty word of length at most 12.",
+      "outputFormat": "Print YES or NO.",
+      "hint": "Backtrack from matching start cells, undoing visits.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-word-search",
+        "url": "https://leetcode.com/problems/word-search/"
+      },
+      "tests": [
+        {
+          "input": "3 4\nabce\nsfcs\nadee\nabcced\n",
+          "output": "YES",
+          "public": true
+        },
+        {
+          "input": "3 4\nabce\nsfcs\nadee\nabcb\n",
+          "output": "NO",
+          "public": true
+        },
+        {
+          "input": "1 1\na\na\n",
+          "output": "YES",
+          "public": false
+        },
+        {
+          "input": "1 2\nab\naba\n",
+          "output": "NO",
+          "public": false
+        },
+        {
+          "input": "2 2\nab\ncd\nacdb\n",
+          "output": "YES",
+          "public": false
+        }
+      ]
+    },
+    "solution": "r,c=map(int,input().split());g=[list(input()) for _ in range(r)];w=input()\ndef f(i,j,k):\n if k==len(w):return True\n if not(0<=i<r and 0<=j<c) or g[i][j]!=w[k]:return False\n x=g[i][j];g[i][j]='#';ok=any(f(i+a,j+b,k+1) for a,b in [(1,0),(-1,0),(0,1),(0,-1)]);g[i][j]=x;return ok\nprint('YES' if any(f(i,j,0) for i in range(r) for j in range(c)) else 'NO')"
+  },
+  {
+    "problem": {
+      "id": "practice-histogram-area",
+      "title": "Largest histogram panel",
+      "topic": "Array",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "statement": "Given heights of neighboring unit-width bars, find the greatest area of a rectangle entirely contained under consecutive bars.",
+      "inputFormat": "One line of 1–100000 nonnegative heights.",
+      "outputFormat": "Print the maximum area.",
+      "hint": "Keep a monotonic stack of bars and their earliest start positions.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-largest-rectangle-in-histogram",
+        "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+      },
+      "tests": [
+        {
+          "input": "2 1 5 6 2 3\n",
+          "output": "10",
+          "public": true
+        },
+        {
+          "input": "2 4\n",
+          "output": "4",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "3 3 3\n",
+          "output": "9",
+          "public": false
+        },
+        {
+          "input": "1 2 3 4\n",
+          "output": "6",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));s=[];best=0\nfor i,h in enumerate(a+[0]):\n j=i\n while s and s[-1][1]>h:\n  j,x=s.pop();best=max(best,x*(i-j))\n s.append((j,h))\nprint(best)"
+  },
+  {
+    "problem": {
+      "id": "practice-digit-decoder",
+      "title": "Digit message decoder",
+      "topic": "String",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "statement": "A message uses codes 1 through 26 for letters. Count the ways to split its digit string into valid one- or two-digit codes. Zero is valid only as part of 10 or 20.",
+      "inputFormat": "One line of 1–100 digits.",
+      "outputFormat": "Print the exact decoding count.",
+      "hint": "Use the count for the previous one and two prefixes.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-decode-ways",
+        "url": "https://leetcode.com/problems/decode-ways/"
+      },
+      "tests": [
+        {
+          "input": "226\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "12\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "06\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "10\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "11106\n",
+          "output": "2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "s=input();a,b=1,int(s[0]!='0')\nfor i in range(1,len(s)):\n a,b=b,(b if s[i]!='0' else 0)+(a if 10<=int(s[i-1:i+1])<=26 else 0)\nprint(b)"
+  },
+  {
+    "problem": {
+      "id": "practice-tree-inorder",
+      "title": "Binary tree inorder walk",
+      "topic": "Stack",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "statement": "Given a binary tree by explicit child indexes, visit each node in left-subtree, node, right-subtree order. The root is node zero; -1 marks a missing child.",
+      "inputFormat": "Line 1: n (0–10000). Next n lines: value leftIndex rightIndex. Input is a valid rooted tree.",
+      "outputFormat": "Print the visited values separated by spaces, or EMPTY for n=0.",
+      "hint": "An explicit stack avoids recursion depth limits.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-binary-tree-inorder-traversal",
+        "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+      },
+      "tests": [
+        {
+          "input": "3\n1 -1 1\n2 2 -1\n3 -1 -1\n",
+          "output": "1 3 2",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "EMPTY",
+          "public": true
+        },
+        {
+          "input": "1\n9 -1 -1\n",
+          "output": "9",
+          "public": false
+        },
+        {
+          "input": "3\n2 1 2\n1 -1 -1\n3 -1 -1\n",
+          "output": "1 2 3",
+          "public": false
+        },
+        {
+          "input": "2\n5 1 -1\n7 -1 -1\n",
+          "output": "7 5",
+          "public": false
+        }
+      ]
+    },
+    "solution": "n=int(input());a=[tuple(map(int,input().split())) for _ in range(n)];s=[];r=[];i=0 if n else -1\nwhile i!=-1 or s:\n while i!=-1:s.append(i);i=a[i][1]\n i=s.pop();r.append(a[i][0]);i=a[i][2]\nprint(*r) if r else print('EMPTY')"
+  },
+  {
+    "problem": {
+      "id": "practice-subsequence-count",
+      "title": "Subsequence match count",
+      "topic": "String",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "statement": "Count the different choices of positions in a source string that spell a target string in order. Positions need not be adjacent; different choices count separately.",
+      "inputFormat": "Two nonempty lowercase strings, source and target, lengths at most 200.",
+      "outputFormat": "Print the exact count.",
+      "hint": "Update target-prefix counts backward for every source character.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-distinct-subsequences",
+        "url": "https://leetcode.com/problems/distinct-subsequences/"
+      },
+      "tests": [
+        {
+          "input": "rabbbit\nrabbit\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "babgbag\nbag\n",
+          "output": "5",
+          "public": true
+        },
+        {
+          "input": "abc\nd\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "aaa\naa\n",
+          "output": "3",
+          "public": false
+        },
+        {
+          "input": "abc\nabc\n",
+          "output": "1",
+          "public": false
+        }
+      ]
+    },
+    "solution": "s,t=input(),input();d=[1]+[0]*len(t)\nfor c in s:\n for j in range(len(t)-1,-1,-1):\n  if c==t[j]:d[j+1]+=d[j]\nprint(d[-1])"
+  },
+  {
+    "problem": {
+      "id": "practice-single-trade",
+      "title": "Single trade profit",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "statement": "Given an ordered series of prices, choose at most one buy followed by one sell on a later day. Find the greatest possible profit; abstaining yields zero.",
+      "inputFormat": "One line of 1–100000 nonnegative prices.",
+      "outputFormat": "Print the maximum profit.",
+      "hint": "Remember the lowest earlier price.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-best-time-to-buy-and-sell-stock",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+      },
+      "tests": [
+        {
+          "input": "7 1 5 3 6 4\n",
+          "output": "5",
+          "public": true
+        },
+        {
+          "input": "7 6 4 3 1\n",
+          "output": "0",
+          "public": true
+        },
+        {
+          "input": "5\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "0 5\n",
+          "output": "5",
+          "public": false
+        },
+        {
+          "input": "3 3 3\n",
+          "output": "0",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));low=a[0];best=0\nfor x in a:best=max(best,x-low);low=min(low,x)\nprint(best)"
+  },
+  {
+    "problem": {
+      "id": "practice-consecutive-ids",
+      "title": "Consecutive ID span",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Union-Find"
+      ],
+      "statement": "Find the length of the longest set of consecutive integer values present in an unsorted list. Duplicate occurrences do not lengthen a span.",
+      "inputFormat": "One line of 1–100000 signed integers.",
+      "outputFormat": "Print the maximum span length.",
+      "hint": "Only start counting at values whose predecessor is absent.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-longest-consecutive-sequence",
+        "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+      },
+      "tests": [
+        {
+          "input": "100 4 200 1 3 2\n",
+          "output": "4",
+          "public": true
+        },
+        {
+          "input": "0 3 7 2 5 8 4 6 0 1\n",
+          "output": "9",
+          "public": true
+        },
+        {
+          "input": "5 5\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "-2 -1 0\n",
+          "output": "3",
+          "public": false
+        },
+        {
+          "input": "1 3 5\n",
+          "output": "1",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=set(map(int,input().split()));best=0\nfor x in a:\n if x-1 not in a:\n  y=x\n  while y in a:y+=1\n  best=max(best,y-x)\nprint(best)"
+  },
+  {
+    "problem": {
+      "id": "practice-unpaired-code",
+      "title": "Unpaired code",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Bit Manipulation"
+      ],
+      "statement": "Every integer code occurs exactly twice except one, which occurs once. Identify the lone code.",
+      "inputFormat": "One line of an odd number of signed integers, up to 100001 values, satisfying the stated multiplicities.",
+      "outputFormat": "Print the unpaired code.",
+      "hint": "Bitwise XOR cancels equal pairs.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-single-number",
+        "url": "https://leetcode.com/problems/single-number/"
+      },
+      "tests": [
+        {
+          "input": "2 2 1\n",
+          "output": "1",
+          "public": true
+        },
+        {
+          "input": "4 1 2 1 2\n",
+          "output": "4",
+          "public": true
+        },
+        {
+          "input": "-7\n",
+          "output": "-7",
+          "public": false
+        },
+        {
+          "input": "-3 0 -3\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "0 5 0\n",
+          "output": "5",
+          "public": false
+        }
+      ]
+    },
+    "solution": "x=0\nfor v in map(int,input().split()):x^=v\nprint(x)"
+  },
+  {
+    "problem": {
+      "id": "practice-recent-cache",
+      "title": "Recently used cache",
+      "topic": "Hash Table",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Design",
+        "Doubly Linked List"
+      ],
+      "statement": "Simulate a fixed-capacity integer-key cache. GET retrieves the value or -1; a successful GET makes the key most recently used. PUT inserts or replaces a value and makes the key most recently used. When over capacity, discard the least recently used key.",
+      "inputFormat": "First line: capacity q (1–10000 each). Next q lines: GET key or PUT key value. Keys and values are nonnegative integers.",
+      "outputFormat": "Print a line per GET.",
+      "hint": "Combine a lookup table with an order that can move keys to the end.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-lru-cache",
+        "url": "https://leetcode.com/problems/lru-cache/"
+      },
+      "tests": [
+        {
+          "input": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 1\nGET 3\n",
+          "output": "10\n-1\n10\n30",
+          "public": true
+        },
+        {
+          "input": "1 4\nPUT 1 3\nPUT 2 4\nGET 1\nGET 2\n",
+          "output": "-1\n4",
+          "public": true
+        },
+        {
+          "input": "2 4\nPUT 1 8\nPUT 1 9\nGET 1\nGET 2\n",
+          "output": "9\n-1",
+          "public": false
+        },
+        {
+          "input": "3 1\nGET 5\n",
+          "output": "-1",
+          "public": false
+        },
+        {
+          "input": "2 7\nPUT 1 1\nPUT 2 2\nPUT 1 3\nPUT 3 3\nGET 2\nGET 1\nGET 3\n",
+          "output": "-1\n3\n3",
+          "public": false
+        }
+      ]
+    },
+    "solution": "from collections import OrderedDict\nc,q=map(int,input().split());d=OrderedDict()\nfor _ in range(q):\n p=input().split();k=int(p[1])\n if p[0]=='GET':\n  print(d.get(k,-1))\n  if k in d:d.move_to_end(k)\n else:\n  d[k]=int(p[2]);d.move_to_end(k)\n  if len(d)>c:d.popitem(last=False)"
+  },
+  {
+    "problem": {
+      "id": "practice-minimum-stack",
+      "title": "Minimum-aware stack",
+      "topic": "Stack",
+      "difficulty": "Medium",
+      "tags": [
+        "Stack",
+        "Design"
+      ],
+      "statement": "Implement a stack of signed integers with PUSH x, POP, TOP and MIN operations. TOP and MIN do not remove values. Input never requests POP, TOP or MIN on an empty stack.",
+      "inputFormat": "First line: q (1–100000). Next q lines: commands.",
+      "outputFormat": "Print one line for each TOP or MIN.",
+      "hint": "Keep a parallel stack of prefix minima.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-min-stack",
+        "url": "https://leetcode.com/problems/min-stack/"
+      },
+      "tests": [
+        {
+          "input": "7\nPUSH 3\nPUSH 1\nMIN\nTOP\nPOP\nMIN\nTOP\n",
+          "output": "1\n1\n3\n3",
+          "public": true
+        },
+        {
+          "input": "5\nPUSH -1\nPUSH -1\nPOP\nMIN\nTOP\n",
+          "output": "-1\n-1",
+          "public": true
+        },
+        {
+          "input": "2\nPUSH 0\nMIN\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "5\nPUSH 4\nPUSH 7\nMIN\nPOP\nTOP\n",
+          "output": "4\n4",
+          "public": false
+        },
+        {
+          "input": "6\nPUSH 5\nPOP\nPUSH -2\nMIN\nTOP\nPOP\n",
+          "output": "-2\n-2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "s=[]\nfor _ in range(int(input())):\n p=input().split();op=p[0]\n if op=='PUSH':\n  x=int(p[1]);s.append((x,min(x,s[-1][1]) if s else x))\n elif op=='POP':s.pop()\n elif op=='TOP':print(s[-1][0])\n else:print(s[-1][1])"
+  },
+  {
+    "problem": {
+      "id": "practice-majority-vote",
+      "title": "Majority code",
+      "topic": "Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Divide and Conquer",
+        "Sorting",
+        "Counting"
+      ],
+      "statement": "A sequence is guaranteed to contain a code appearing more than half the time. Return that code using constant auxiliary space.",
+      "inputFormat": "One line of 1–100000 signed integers with a strict majority.",
+      "outputFormat": "Print the majority value.",
+      "hint": "Cancel opposing votes as you scan.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-majority-element",
+        "url": "https://leetcode.com/problems/majority-element/"
+      },
+      "tests": [
+        {
+          "input": "3 2 3\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "2 2 1 1 1 2 2\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "0\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "-1 -1 5\n",
+          "output": "-1",
+          "public": false
+        },
+        {
+          "input": "1 2 1 2 1\n",
+          "output": "1",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));x=c=0\nfor v in a:\n if c==0:x=v\n c+=1 if x==v else -1\nprint(x)"
+  },
+  {
+    "problem": {
+      "id": "practice-rotate-manifest",
+      "title": "Rotate manifest",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Math",
+        "Two Pointers"
+      ],
+      "statement": "Move the last k entries of a sequence to the front, retaining cyclic order. Values of k may exceed the sequence length.",
+      "inputFormat": "Line 1: nonnegative k (at most 10^18). Line 2: 1–100000 signed integers.",
+      "outputFormat": "Print the rotated sequence.",
+      "hint": "Reduce k modulo the length.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-rotate-array",
+        "url": "https://leetcode.com/problems/rotate-array/"
+      },
+      "tests": [
+        {
+          "input": "3\n1 2 3 4 5 6 7\n",
+          "output": "5 6 7 1 2 3 4",
+          "public": true
+        },
+        {
+          "input": "2\n-1 -100 3 99\n",
+          "output": "3 99 -1 -100",
+          "public": true
+        },
+        {
+          "input": "0\n1 2\n",
+          "output": "1 2",
+          "public": false
+        },
+        {
+          "input": "9\n7\n",
+          "output": "7",
+          "public": false
+        },
+        {
+          "input": "4\n1 2 3\n",
+          "output": "3 1 2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "k=int(input());a=list(map(int,input().split()));k%=len(a);print(*(a[-k:]+a[:-k] if k else a))"
+  },
+  {
+    "problem": {
+      "id": "practice-land-components",
+      "title": "Land components",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Matrix"
+      ],
+      "statement": "A map contains land cells marked 1 and water marked 0. Count land regions connected through horizontal or vertical neighbors only.",
+      "inputFormat": "Line 1: rows columns (1–200). Next rows: contiguous 0/1 characters.",
+      "outputFormat": "Print the number of connected land regions.",
+      "hint": "Flood-fill each unvisited land cell.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-number-of-islands",
+        "url": "https://leetcode.com/problems/number-of-islands/"
+      },
+      "tests": [
+        {
+          "input": "4 5\n11000\n11000\n00100\n00011\n",
+          "output": "3",
+          "public": true
+        },
+        {
+          "input": "2 2\n10\n01\n",
+          "output": "2",
+          "public": true
+        },
+        {
+          "input": "1 1\n0\n",
+          "output": "0",
+          "public": false
+        },
+        {
+          "input": "1 1\n1\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "2 3\n111\n111\n",
+          "output": "1",
+          "public": false
+        }
+      ]
+    },
+    "solution": "r,c=map(int,input().split());g=[list(input()) for _ in range(r)];n=0\nfor i in range(r):\n for j in range(c):\n  if g[i][j]!='1':continue\n  n+=1;g[i][j]='0';s=[(i,j)]\n  while s:\n   x,y=s.pop()\n   for a,b in [(x+1,y),(x-1,y),(x,y+1),(x,y-1)]:\n    if 0<=a<r and 0<=b<c and g[a][b]=='1':g[a][b]='0';s.append((a,b))\nprint(n)"
+  },
+  {
+    "problem": {
+      "id": "practice-prefix-registry",
+      "title": "Prefix registry",
+      "topic": "Hash Table",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Design",
+        "Trie"
+      ],
+      "statement": "Maintain a collection of lowercase words. ADD stores a word; HAS checks exact membership; PREFIX checks whether any stored word begins with the supplied prefix. Duplicate additions have no effect.",
+      "inputFormat": "First line q (1–10000). Next q lines: ADD, HAS or PREFIX followed by a nonempty lowercase word of length at most 100.",
+      "outputFormat": "For each HAS or PREFIX, print YES or NO.",
+      "hint": "Represent shared prefixes as branches in a trie.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-implement-trie-prefix-tree",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+      },
+      "tests": [
+        {
+          "input": "6\nADD apple\nHAS apple\nHAS app\nPREFIX app\nADD app\nHAS app\n",
+          "output": "YES\nNO\nYES\nYES",
+          "public": true
+        },
+        {
+          "input": "2\nPREFIX a\nHAS a\n",
+          "output": "NO\nNO",
+          "public": true
+        },
+        {
+          "input": "4\nADD a\nADD a\nHAS a\nPREFIX aa\n",
+          "output": "YES\nNO",
+          "public": false
+        },
+        {
+          "input": "4\nADD abc\nADD abd\nPREFIX ab\nHAS ab\n",
+          "output": "YES\nNO",
+          "public": false
+        },
+        {
+          "input": "4\nADD z\nPREFIX z\nHAS zz\nPREFIX x\n",
+          "output": "YES\nNO\nNO",
+          "public": false
+        }
+      ]
+    },
+    "solution": "root={}\nfor _ in range(int(input())):\n op,w=input().split();d=root\n if op=='ADD':\n  for c in w:d=d.setdefault(c,{})\n  d['$']=True\n else:\n  for c in w:\n   if c not in d:d=None;break\n   d=d[c]\n  print('YES' if d is not None and (op=='PREFIX' or '$' in d) else 'NO')"
+  },
+  {
+    "problem": {
+      "id": "practice-product-without-self",
+      "title": "Products without self",
+      "topic": "Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "statement": "For every position, compute the product of all values except the value at that position. Do not divide. The product of no values is one.",
+      "inputFormat": "One line of 1–10000 integers. All prefix and suffix products and answers have absolute value at most 10^18.",
+      "outputFormat": "Print the products in input order.",
+      "hint": "Multiply prefix and suffix accumulations.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-product-of-array-except-self",
+        "url": "https://leetcode.com/problems/product-of-array-except-self/"
+      },
+      "tests": [
+        {
+          "input": "1 2 3 4\n",
+          "output": "24 12 8 6",
+          "public": true
+        },
+        {
+          "input": "-1 1 0 -3 3\n",
+          "output": "0 0 9 0 0",
+          "public": true
+        },
+        {
+          "input": "0 0\n",
+          "output": "0 0",
+          "public": false
+        },
+        {
+          "input": "7\n",
+          "output": "1",
+          "public": false
+        },
+        {
+          "input": "-2 3\n",
+          "output": "3 -2",
+          "public": false
+        }
+      ]
+    },
+    "solution": "a=list(map(int,input().split()));r=[1]*len(a);p=1\nfor i,x in enumerate(a):r[i]=p;p*=x\np=1\nfor i in range(len(a)-1,-1,-1):r[i]*=p;p*=a[i]\nprint(*r)"
+  },
+  {
+    "problem": {
+      "id": "practice-window-peaks",
+      "title": "Window peaks",
+      "topic": "Array",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Queue",
+        "Sliding Window",
+        "Heap (Priority Queue)",
+        "Monotonic Queue"
+      ],
+      "statement": "For each contiguous window of k readings, return its maximum, in left-to-right window order. Aim for linear time.",
+      "inputFormat": "Line 1: k. Line 2: 1–100000 signed integers, 1 ≤ k ≤ length.",
+      "outputFormat": "Print the window maxima.",
+      "hint": "Use a deque of candidate indexes in decreasing value order.",
+      "chapter": 0,
+      "source": {
+        "type": "original",
+        "author": "CodeSyrup",
+        "rights": "original authored content",
+        "relatedReference": "leetcode-sliding-window-maximum",
+        "url": "https://leetcode.com/problems/sliding-window-maximum/"
+      },
+      "tests": [
+        {
+          "input": "3\n1 3 -1 -3 5 3 6 7\n",
+          "output": "3 3 5 5 6 7",
+          "public": true
+        },
+        {
+          "input": "1\n4 -2 5\n",
+          "output": "4 -2 5",
+          "public": true
+        },
+        {
+          "input": "3\n2 2 2\n",
+          "output": "2",
+          "public": false
+        },
+        {
+          "input": "2\n5 4 3 2\n",
+          "output": "5 4 3",
+          "public": false
+        },
+        {
+          "input": "2\n-3 -1 -2\n",
+          "output": "-1 -1",
+          "public": false
+        }
+      ]
+    },
+    "solution": "from collections import deque\nk=int(input());a=list(map(int,input().split()));q=deque();r=[]\nfor i,x in enumerate(a):\n while q and q[0]<=i-k:q.popleft()\n while q and a[q[-1]]<=x:q.pop()\n q.append(i)\n if i>=k-1:r.append(a[q[0]])\nprint(*r)"
+  }
+]

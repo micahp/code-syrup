@@ -26,6 +26,15 @@ class CatalogTests(unittest.TestCase):
         def never(*a):raise AssertionError('Judge should not be invoked')
         for mode in ('run','submit','custom'):
             with self.assertRaises(ValueError):server.grade({'id':server.INDEX[0]['id'],'language':'python','source':'print(1)','mode':mode},never)
+    def test_native_expansion_links(self):
+        index_ids={p['id'] for p in server.INDEX}
+        expanded=[p for p in server.CAT.values() if p['source'].get('relatedReference')]
+        self.assertEqual(len(expanded),34)
+        for p in expanded:
+            self.assertIn(p['source']['relatedReference'],index_ids)
+            self.assertEqual(p['chapter'],0)
+            self.assertEqual(len(p['tests']),5)
+            self.assertEqual(sum(t['public'] for t in p['tests']),2)
     def test_validator(self):
         row=server.INDEX[0]
         with tempfile.TemporaryDirectory() as d:

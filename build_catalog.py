@@ -66,6 +66,11 @@ l4=['ADD a 2\nSAVE morning\nADD a 7\nRESTORE morning\nGET a','RESTORE no\nGET a'
 requirements=['ADD item n increases quantity by n; GET item prints current quantity (zero if absent).','Also support TAKE item n: deduct n and print OK if sufficient, otherwise leave stock unchanged and print NO.','Also support TOP k: print up to k positive-stock item names in descending quantity, breaking ties lexicographically. Print EMPTY when none.','Also support SAVE name (replace or create a snapshot) and RESTORE name (copy saved quantities into live stock and print OK, or print NO if missing). Restoring must not mutate the snapshot.']
 for i,cs in enumerate([l1,l2,l3,l4],1):
  add(f'pantry-{i}',f'Pantry service / {i:02}', 'Progressive', ['Easy','Easy','Medium','Hard'][i-1], 'You are building a stock service for a small grocery. Each level extends the same service. '+' '.join(requirements[:i]), 'Read up to 1000 commands, one per line, until EOF. Names are lowercase ASCII words; quantities and k are nonnegative integers, with k ≥ 1.', 'Print the requested response for each query, one per line. ADD and SAVE produce no output.', 'Use a map for quantities. Preserve earlier behavior as you extend the service.',ledger,cs+sum([l1,l2,l3,l4][:i-1],[]),0)
+# Independently authored expansion, with explicit expected outputs.
+for entry in json.loads((R/'data/native_expansion.json').read_text()):
+    p=entry['problem']
+    if p['id'] in refs:raise ValueError('Duplicate expansion ID: '+p['id'])
+    rows.append(p);refs[p['id']]=entry['solution']
 (R/'data/catalog.json').write_text(json.dumps(rows,indent=2)+'\n')
 (R/'tests/references.json').write_text(json.dumps(refs,indent=2)+'\n')
 print(f'{len(rows)} challenges, {sum(len(r["tests"]) for r in rows)} test cases')
