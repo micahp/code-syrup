@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "daily-total",
+    "title": "Daily total",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "statement": "A caf\u00e9 records the change in its cash drawer after each transaction. Find the net change for the entire shift.",
+    "inputFormat": "One line of 1\u20131000 space-separated signed integers.",
+    "outputFormat": "Print their sum.",
+    "hint": "Keep a running total.",
+    "tests": [
+      {
+        "input": "4 -2 7\n",
+        "output": "9",
+        "public": true
+      },
+      {
+        "input": "-5 -3\n",
+        "output": "-8",
+        "public": true
+      },
+      {
+        "input": "0\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "100 -100 8\n",
+        "output": "8",
+        "public": false
+      },
+      {
+        "input": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 \n",
+        "output": "1000",
+        "public": false
+      }
+    ],
+    "chapter": 1,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "peak-hour",
+    "title": "Peak hour",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "statement": "The hourly visitor counts at a library are logged in chronological order. Return the zero-based index of the first busiest hour.",
+    "inputFormat": "One line of 1\u20131000 nonnegative integers.",
+    "outputFormat": "Print the first index of the maximum.",
+    "hint": "Update the best index only on a strict improvement.",
+    "tests": [
+      {
+        "input": "2 9 4 9\n",
+        "output": "1",
+        "public": true
+      },
+      {
+        "input": "0\n",
+        "output": "0",
+        "public": true
+      },
+      {
+        "input": "8 1\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "0 0 0\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "1 2 3 4\n",
+        "output": "3",
+        "public": false
+      }
+    ],
+    "chapter": 1,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "quiet-streak",
+    "title": "Quiet streak",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "statement": "A sensor reports 0 when quiet and 1 when active. Find the longest uninterrupted quiet period.",
+    "inputFormat": "One line of 1\u20131000 zeroes and ones.",
+    "outputFormat": "Print the longest number of consecutive zeroes.",
+    "hint": "Reset the current streak when activity appears.",
+    "tests": [
+      {
+        "input": "0 0 1 0 0 0\n",
+        "output": "3",
+        "public": true
+      },
+      {
+        "input": "1 1\n",
+        "output": "0",
+        "public": true
+      },
+      {
+        "input": "0\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "0 0 0\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "1 0 1 0 0\n",
+        "output": "2",
+        "public": false
+      }
+    ],
+    "chapter": 1,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "mirror-label",
+    "title": "Mirror label",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement": "A warehouse label is mirror-safe if its letters read identically in both directions, ignoring ASCII case.",
+    "inputFormat": "One nonempty ASCII-letter word, length \u2264 1000.",
+    "outputFormat": "Print YES or NO.",
+    "hint": "Compare the normalized word with its reverse.",
+    "tests": [
+      {
+        "input": "Level\n",
+        "output": "YES",
+        "public": true
+      },
+      {
+        "input": "Dock\n",
+        "output": "NO",
+        "public": true
+      },
+      {
+        "input": "a\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "ABba\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "abcbaX\n",
+        "output": "NO",
+        "public": false
+      }
+    ],
+    "chapter": 1,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "first-repeat",
+    "title": "First repeated badge",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "statement": "Workers scan numbered badges. Report the first badge whose second appearance occurs earliest in the log. Return -1 when no badge repeats.",
+    "inputFormat": "One line of 1\u20131000 nonnegative integers.",
+    "outputFormat": "Print the badge number or -1.",
+    "hint": "Maintain a set of badges already scanned.",
+    "tests": [
+      {
+        "input": "7 4 7 4\n",
+        "output": "7",
+        "public": true
+      },
+      {
+        "input": "1 2 3\n",
+        "output": "-1",
+        "public": true
+      },
+      {
+        "input": "0 0\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "5 9 9 5\n",
+        "output": "9",
+        "public": false
+      },
+      {
+        "input": "1\n",
+        "output": "-1",
+        "public": false
+      }
+    ],
+    "chapter": 2,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "receipt-pair",
+    "title": "Receipt pair",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "statement": "Two distinct receipts must add up to a reimbursement target. Determine whether any pair exists.",
+    "inputFormat": "Line 1: target integer. Line 2: 1\u20131000 signed integers.",
+    "outputFormat": "Print YES or NO.",
+    "hint": "For each receipt, look for the complement among earlier receipts.",
+    "tests": [
+      {
+        "input": "12\n3 9 4\n",
+        "output": "YES",
+        "public": true
+      },
+      {
+        "input": "10\n5\n",
+        "output": "NO",
+        "public": true
+      },
+      {
+        "input": "10\n5 5\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "0\n-8 8\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "7\n1 2 3\n",
+        "output": "NO",
+        "public": false
+      }
+    ],
+    "chapter": 2,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "badge-frequency",
+    "title": "Badge frequency",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "statement": "Find the badge ID that appears most often. Break ties in favor of the smaller ID.",
+    "inputFormat": "One line of 1\u20131000 nonnegative integers.",
+    "outputFormat": "Print the winning ID.",
+    "hint": "Count occurrences, then apply the tie rule.",
+    "tests": [
+      {
+        "input": "8 2 8 2\n",
+        "output": "2",
+        "public": true
+      },
+      {
+        "input": "9 9 3\n",
+        "output": "9",
+        "public": true
+      },
+      {
+        "input": "0\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "3 2 1\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "5 5 5 2 2\n",
+        "output": "5",
+        "public": false
+      }
+    ],
+    "chapter": 2,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "letter-inventory",
+    "title": "Letter inventory",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement": "Two supply labels can be made from the same loose letter tiles if their character multiplicities match exactly.",
+    "inputFormat": "Two lines, each a nonempty lowercase ASCII word.",
+    "outputFormat": "Print YES or NO.",
+    "hint": "Compare letter counts, not just the set of letters.",
+    "tests": [
+      {
+        "input": "stare\ntears\n",
+        "output": "YES",
+        "public": true
+      },
+      {
+        "input": "aab\nabb\n",
+        "output": "NO",
+        "public": true
+      },
+      {
+        "input": "a\na\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "abc\nab\n",
+        "output": "NO",
+        "public": false
+      },
+      {
+        "input": "zzxy\nyxzz\n",
+        "output": "YES",
+        "public": false
+      }
+    ],
+    "chapter": 2,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "moving-average",
+    "title": "Busiest window",
+    "topic": "Sliding window",
+    "difficulty": "Medium",
+    "statement": "Find the maximum total demand in any contiguous block of exactly k hours. Demand values may be negative after corrections.",
+    "inputFormat": "Line 1: k. Line 2: 1\u201310000 signed integers, with 1 \u2264 k \u2264 length.",
+    "outputFormat": "Print the maximum window sum.",
+    "hint": "Subtract the exiting value and add the entering value.",
+    "tests": [
+      {
+        "input": "3\n2 5 -1 8 4\n",
+        "output": "12",
+        "public": true
+      },
+      {
+        "input": "2\n-9 -2 -3\n",
+        "output": "-5",
+        "public": true
+      },
+      {
+        "input": "1\n-5 4 1\n",
+        "output": "4",
+        "public": false
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "6",
+        "public": false
+      },
+      {
+        "input": "2\n0 0 0\n",
+        "output": "0",
+        "public": false
+      }
+    ],
+    "chapter": 3,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "unique-channel",
+    "title": "Clear channel",
+    "topic": "Sliding window",
+    "difficulty": "Medium",
+    "statement": "A telemetry string is clean when it contains no repeated character. Find the longest clean contiguous segment.",
+    "inputFormat": "One nonempty lowercase ASCII string of length \u2264 10000.",
+    "outputFormat": "Print the maximum segment length.",
+    "hint": "Remember the most recent position of each character.",
+    "tests": [
+      {
+        "input": "abcaef\n",
+        "output": "5",
+        "public": true
+      },
+      {
+        "input": "aaaa\n",
+        "output": "1",
+        "public": true
+      },
+      {
+        "input": "a\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "abba\n",
+        "output": "2",
+        "public": false
+      },
+      {
+        "input": "abcdefghijklmnopqrstuvwxyz\n",
+        "output": "26",
+        "public": false
+      }
+    ],
+    "chapter": 3,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "sorted-merge",
+    "title": "Merge manifests",
+    "topic": "Two pointers",
+    "difficulty": "Easy",
+    "statement": "Two manifests contain item IDs in nondecreasing order. Combine them without discarding duplicates.",
+    "inputFormat": "Two nonempty lines of sorted signed integers. Each list has at most 1000 values.",
+    "outputFormat": "Print all IDs in nondecreasing order, separated by spaces.",
+    "hint": "Advance the pointer whose current value is smaller.",
+    "tests": [
+      {
+        "input": "1 5 5\n2 4 9\n",
+        "output": "1 2 4 5 5 9",
+        "public": true
+      },
+      {
+        "input": "-4 0\n-3 0\n",
+        "output": "-4 -3 0 0",
+        "public": true
+      },
+      {
+        "input": "1\n1\n",
+        "output": "1 1",
+        "public": false
+      },
+      {
+        "input": "1 2 3\n4\n",
+        "output": "1 2 3 4",
+        "public": false
+      },
+      {
+        "input": "9\n1 2\n",
+        "output": "1 2 9",
+        "public": false
+      }
+    ],
+    "chapter": 3,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "balanced-tags",
+    "title": "Balanced tags",
+    "topic": "Stacks",
+    "difficulty": "Easy",
+    "statement": "A configuration uses brackets (), [] and {}. Check that every closing bracket matches the most recent unmatched opening bracket.",
+    "inputFormat": "One nonempty string of bracket characters, length \u2264 10000.",
+    "outputFormat": "Print YES or NO.",
+    "hint": "Use a stack of unmatched openings.",
+    "tests": [
+      {
+        "input": "{[()]}\n",
+        "output": "YES",
+        "public": true
+      },
+      {
+        "input": "([)]\n",
+        "output": "NO",
+        "public": true
+      },
+      {
+        "input": "(\n",
+        "output": "NO",
+        "public": false
+      },
+      {
+        "input": "}{\n",
+        "output": "NO",
+        "public": false
+      },
+      {
+        "input": "()[]{}\n",
+        "output": "YES",
+        "public": false
+      }
+    ],
+    "chapter": 4,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "next-warm-hour",
+    "title": "Next warm hour",
+    "topic": "Stacks",
+    "difficulty": "Medium",
+    "statement": "For each hourly temperature, find how many hours must pass before a strictly warmer reading. Use zero when none follows.",
+    "inputFormat": "One line of 1\u201310000 signed temperatures.",
+    "outputFormat": "Print the waiting times separated by spaces.",
+    "hint": "Keep a stack of indices waiting for a warmer reading.",
+    "tests": [
+      {
+        "input": "20 18 21 19 25\n",
+        "output": "2 1 2 1 0",
+        "public": true
+      },
+      {
+        "input": "5 5 5\n",
+        "output": "0 0 0",
+        "public": true
+      },
+      {
+        "input": "2 1\n",
+        "output": "0 0",
+        "public": false
+      },
+      {
+        "input": "1 2 3\n",
+        "output": "1 1 0",
+        "public": false
+      },
+      {
+        "input": "3 1 2 4\n",
+        "output": "3 1 1 0",
+        "public": false
+      }
+    ],
+    "chapter": 4,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "archive-search",
+    "title": "Archive search",
+    "topic": "Binary search",
+    "difficulty": "Easy",
+    "statement": "An archive stores sorted record IDs. Return the first position of a requested ID, or -1 if missing.",
+    "inputFormat": "Line 1: target. Line 2: 1\u201310000 sorted signed integers.",
+    "outputFormat": "Print a zero-based index or -1.",
+    "hint": "Find the lower bound of the target.",
+    "tests": [
+      {
+        "input": "8\n1 8 8 10\n",
+        "output": "1",
+        "public": true
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "output": "-1",
+        "public": true
+      },
+      {
+        "input": "1\n1\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "-1\n-5 -1 4\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "99\n1 2\n",
+        "output": "-1",
+        "public": false
+      }
+    ],
+    "chapter": 4,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "shipment-capacity",
+    "title": "Shipment capacity",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "statement": "Packages must ship in the given order over at most d days. Each day takes a contiguous batch. Find the smallest daily weight limit that works.",
+    "inputFormat": "Line 1: d. Line 2: 1\u20131000 positive integer weights; 1 \u2264 d \u2264 number of packages.",
+    "outputFormat": "Print the minimum integer capacity.",
+    "hint": "Feasibility is monotonic in capacity.",
+    "tests": [
+      {
+        "input": "3\n4 2 7 3 6\n",
+        "output": "9",
+        "public": true
+      },
+      {
+        "input": "1\n3 4 5\n",
+        "output": "12",
+        "public": true
+      },
+      {
+        "input": "3\n3 4 5\n",
+        "output": "5",
+        "public": false
+      },
+      {
+        "input": "2\n1 1 1 1 1\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "1\n9\n",
+        "output": "9",
+        "public": false
+      }
+    ],
+    "chapter": 4,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "meeting-blocks",
+    "title": "Meeting blocks",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "statement": "Compress a list of meeting reservations into disjoint occupied blocks. Reservations that touch at an endpoint count as one block.",
+    "inputFormat": "Line 1: n (1\u20131000). Next n lines: integer start and end, start \u2264 end.",
+    "outputFormat": "Print one merged start/end pair per line, sorted by start.",
+    "hint": "Sort by start, then extend the current end.",
+    "tests": [
+      {
+        "input": "3\n1 4\n3 5\n9 10\n",
+        "output": "1 5\n9 10",
+        "public": true
+      },
+      {
+        "input": "2\n4 5\n1 4\n",
+        "output": "1 5",
+        "public": true
+      },
+      {
+        "input": "1\n5 5\n",
+        "output": "5 5",
+        "public": false
+      },
+      {
+        "input": "3\n1 9\n2 3\n8 12\n",
+        "output": "1 12",
+        "public": false
+      },
+      {
+        "input": "2\n-3 -1\n0 2\n",
+        "output": "-3 -1\n0 2",
+        "public": false
+      }
+    ],
+    "chapter": 5,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "nonadjacent-contracts",
+    "title": "Nonadjacent contracts",
+    "topic": "Dynamic programming",
+    "difficulty": "Medium",
+    "statement": "A freelancer can accept contracts from a linear schedule, but cannot accept two neighboring contracts. Maximize total payout; accepting none is allowed.",
+    "inputFormat": "One line of 1\u201310000 signed payouts.",
+    "outputFormat": "Print the maximum possible payout.",
+    "hint": "At each position compare skipping and taking the contract.",
+    "tests": [
+      {
+        "input": "5 2 9 4\n",
+        "output": "14",
+        "public": true
+      },
+      {
+        "input": "-3 -2\n",
+        "output": "0",
+        "public": true
+      },
+      {
+        "input": "7\n",
+        "output": "7",
+        "public": false
+      },
+      {
+        "input": "2 9 2 9\n",
+        "output": "18",
+        "public": false
+      },
+      {
+        "input": "1 1 1 1 1\n",
+        "output": "3",
+        "public": false
+      }
+    ],
+    "chapter": 5,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "stair-access",
+    "title": "Stair access",
+    "topic": "Dynamic programming",
+    "difficulty": "Easy",
+    "statement": "A technician climbs a staircase taking either one or two steps per move. Count distinct ordered ways to reach step n.",
+    "inputFormat": "One integer n, 0 \u2264 n \u2264 45.",
+    "outputFormat": "Print the number of ways. There is one way to stay at step 0.",
+    "hint": "Each route ends in a one-step or two-step move.",
+    "tests": [
+      {
+        "input": "5\n",
+        "output": "8",
+        "public": true
+      },
+      {
+        "input": "0\n",
+        "output": "1",
+        "public": true
+      },
+      {
+        "input": "1\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "2\n",
+        "output": "2",
+        "public": false
+      },
+      {
+        "input": "45\n",
+        "output": "1836311903",
+        "public": false
+      }
+    ],
+    "chapter": 5,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "minimum-tokens",
+    "title": "Minimum tokens",
+    "topic": "Dynamic programming",
+    "difficulty": "Medium",
+    "statement": "A machine accepts unlimited tokens of specified positive denominations. Find the fewest tokens needed for an exact amount, or -1 if impossible.",
+    "inputFormat": "Line 1: amount (0\u20131000). Line 2: 1\u201330 positive denominations.",
+    "outputFormat": "Print the minimum number or -1.",
+    "hint": "Solve smaller amounts first.",
+    "tests": [
+      {
+        "input": "11\n1 5 7\n",
+        "output": "3",
+        "public": true
+      },
+      {
+        "input": "3\n2 4\n",
+        "output": "-1",
+        "public": true
+      },
+      {
+        "input": "0\n3\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "6\n1 3 4\n",
+        "output": "2",
+        "public": false
+      },
+      {
+        "input": "100\n25\n",
+        "output": "4",
+        "public": false
+      }
+    ],
+    "chapter": 5,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "network-groups",
+    "title": "Network groups",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement": "Computers are connected by undirected links. Count the number of connected groups, including isolated computers.",
+    "inputFormat": "Line 1: n m (1 \u2264 n \u2264 1000, 0 \u2264 m \u2264 10000). Next m lines: endpoints numbered 0 to n-1.",
+    "outputFormat": "Print the number of components.",
+    "hint": "Start a search from each unvisited node.",
+    "tests": [
+      {
+        "input": "5 2\n0 1\n3 4\n",
+        "output": "3",
+        "public": true
+      },
+      {
+        "input": "3 0\n",
+        "output": "3",
+        "public": true
+      },
+      {
+        "input": "4 3\n0 1\n1 2\n2 3\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "1 0\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "4 3\n0 1\n0 1\n2 2\n",
+        "output": "3",
+        "public": false
+      }
+    ],
+    "chapter": 6,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "warehouse-route",
+    "title": "Warehouse route",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement": "A robot moves up, down, left or right on a floor grid. Find the shortest number of moves from S to E without crossing walls (#), or -1 if unreachable.",
+    "inputFormat": "Line 1: rows columns (each \u2264 100). Then grid rows with exactly one S and E, other cells . or #.",
+    "outputFormat": "Print minimum moves or -1.",
+    "hint": "Breadth-first search gives shortest unweighted paths.",
+    "tests": [
+      {
+        "input": "3 4\nS.#.\n..#.\n...E\n",
+        "output": "5",
+        "public": true
+      },
+      {
+        "input": "1 3\nS#E\n",
+        "output": "-1",
+        "public": true
+      },
+      {
+        "input": "1 2\nSE\n",
+        "output": "1",
+        "public": false
+      },
+      {
+        "input": "2 3\nS..\n.#E\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "3 3\nS##\n.#E\n...\n",
+        "output": "5",
+        "public": false
+      }
+    ],
+    "chapter": 6,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "dependency-check",
+    "title": "Dependency check",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement": "Jobs have directed dependencies. Determine whether all jobs can be scheduled without a dependency cycle.",
+    "inputFormat": "Line 1: n m (1 \u2264 n \u2264 1000, 0 \u2264 m \u2264 10000). Next m lines: a b meaning a must precede b; IDs 0 to n-1.",
+    "outputFormat": "Print YES if a valid order exists, otherwise NO.",
+    "hint": "Repeatedly remove nodes with zero incoming edges.",
+    "tests": [
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "output": "YES",
+        "public": true
+      },
+      {
+        "input": "2 2\n0 1\n1 0\n",
+        "output": "NO",
+        "public": true
+      },
+      {
+        "input": "1 1\n0 0\n",
+        "output": "NO",
+        "public": false
+      },
+      {
+        "input": "4 0\n",
+        "output": "YES",
+        "public": false
+      },
+      {
+        "input": "4 4\n0 1\n0 2\n1 3\n2 3\n",
+        "output": "YES",
+        "public": false
+      }
+    ],
+    "chapter": 6,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "priority-dispatch",
+    "title": "Priority dispatch",
+    "topic": "Heaps",
+    "difficulty": "Medium",
+    "statement": "Tasks arrive with integer priorities. Select the k highest priorities and output them in descending order, preserving duplicate values.",
+    "inputFormat": "Line 1: k. Line 2: 1\u201310000 integers, 1 \u2264 k \u2264 length.",
+    "outputFormat": "Print k priorities separated by spaces.",
+    "hint": "A min-heap of size k keeps only the current leaders.",
+    "tests": [
+      {
+        "input": "3\n4 8 2 8 7\n",
+        "output": "8 8 7",
+        "public": true
+      },
+      {
+        "input": "1\n-2 -3\n",
+        "output": "-2",
+        "public": true
+      },
+      {
+        "input": "2\n1 1\n",
+        "output": "1 1",
+        "public": false
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "output": "3 2 1",
+        "public": false
+      },
+      {
+        "input": "1\n0\n",
+        "output": "0",
+        "public": false
+      }
+    ],
+    "chapter": 6,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "edit-budget",
+    "title": "Edit budget",
+    "topic": "Dynamic programming",
+    "difficulty": "Hard",
+    "statement": "Compute the fewest single-letter insertions, deletions or substitutions needed to turn one lowercase label into another.",
+    "inputFormat": "Two nonempty lowercase ASCII words, each length \u2264 500.",
+    "outputFormat": "Print the minimum number of edits.",
+    "hint": "Use prefix distances; equal final characters need no substitution.",
+    "tests": [
+      {
+        "input": "cold\ncords\n",
+        "output": "2",
+        "public": true
+      },
+      {
+        "input": "a\nabc\n",
+        "output": "2",
+        "public": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "abc\nxyz\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "kit\nsit\n",
+        "output": "1",
+        "public": false
+      }
+    ],
+    "chapter": 7,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "pantry-1",
+    "title": "Pantry service / 01",
+    "topic": "Progressive",
+    "difficulty": "Easy",
+    "statement": "You are building a stock service for a small grocery. Each level extends the same service. ADD item n increases quantity by n; GET item prints current quantity (zero if absent).",
+    "inputFormat": "Read up to 1000 commands, one per line, until EOF. Names are lowercase ASCII words; quantities and k are nonnegative integers, with k \u2265 1.",
+    "outputFormat": "Print the requested response for each query, one per line. ADD and SAVE produce no output.",
+    "hint": "Use a map for quantities. Preserve earlier behavior as you extend the service.",
+    "tests": [
+      {
+        "input": "ADD tea 3\nGET tea\n",
+        "output": "3",
+        "public": true
+      },
+      {
+        "input": "GET jam\nADD jam 4\nADD jam 2\nGET jam\n",
+        "output": "0\n6",
+        "public": true
+      },
+      {
+        "input": "ADD a 1\nADD b 8\nGET a\nGET b\n",
+        "output": "1\n8",
+        "public": false
+      },
+      {
+        "input": "GET missing\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD x 0\nGET x\n",
+        "output": "0",
+        "public": false
+      }
+    ],
+    "chapter": 0,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "pantry-2",
+    "title": "Pantry service / 02",
+    "topic": "Progressive",
+    "difficulty": "Easy",
+    "statement": "You are building a stock service for a small grocery. Each level extends the same service. ADD item n increases quantity by n; GET item prints current quantity (zero if absent). Also support TAKE item n: deduct n and print OK if sufficient, otherwise leave stock unchanged and print NO.",
+    "inputFormat": "Read up to 1000 commands, one per line, until EOF. Names are lowercase ASCII words; quantities and k are nonnegative integers, with k \u2265 1.",
+    "outputFormat": "Print the requested response for each query, one per line. ADD and SAVE produce no output.",
+    "hint": "Use a map for quantities. Preserve earlier behavior as you extend the service.",
+    "tests": [
+      {
+        "input": "ADD tea 5\nTAKE tea 2\nGET tea\n",
+        "output": "OK\n3",
+        "public": true
+      },
+      {
+        "input": "TAKE jam 1\nGET jam\n",
+        "output": "NO\n0",
+        "public": true
+      },
+      {
+        "input": "ADD x 3\nTAKE x 3\nTAKE x 1\nGET x\n",
+        "output": "OK\nNO\n0",
+        "public": false
+      },
+      {
+        "input": "ADD x 1\nTAKE x 0\nGET x\n",
+        "output": "OK\n1",
+        "public": false
+      },
+      {
+        "input": "ADD tea 3\nGET tea\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "GET jam\nADD jam 4\nADD jam 2\nGET jam\n",
+        "output": "0\n6",
+        "public": false
+      },
+      {
+        "input": "ADD a 1\nADD b 8\nGET a\nGET b\n",
+        "output": "1\n8",
+        "public": false
+      },
+      {
+        "input": "GET missing\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD x 0\nGET x\n",
+        "output": "0",
+        "public": false
+      }
+    ],
+    "chapter": 0,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "pantry-3",
+    "title": "Pantry service / 03",
+    "topic": "Progressive",
+    "difficulty": "Medium",
+    "statement": "You are building a stock service for a small grocery. Each level extends the same service. ADD item n increases quantity by n; GET item prints current quantity (zero if absent). Also support TAKE item n: deduct n and print OK if sufficient, otherwise leave stock unchanged and print NO. Also support TOP k: print up to k positive-stock item names in descending quantity, breaking ties lexicographically. Print EMPTY when none.",
+    "inputFormat": "Read up to 1000 commands, one per line, until EOF. Names are lowercase ASCII words; quantities and k are nonnegative integers, with k \u2265 1.",
+    "outputFormat": "Print the requested response for each query, one per line. ADD and SAVE produce no output.",
+    "hint": "Use a map for quantities. Preserve earlier behavior as you extend the service.",
+    "tests": [
+      {
+        "input": "ADD b 4\nADD a 4\nADD c 8\nTOP 2\n",
+        "output": "c a",
+        "public": true
+      },
+      {
+        "input": "TOP 2\nADD a 1\nTAKE a 1\nTOP 5\n",
+        "output": "EMPTY\nOK\nEMPTY",
+        "public": true
+      },
+      {
+        "input": "ADD a 2\nADD b 1\nTOP 7\n",
+        "output": "a b",
+        "public": false
+      },
+      {
+        "input": "ADD c 3\nADD b 2\nTAKE c 3\nTOP 1\n",
+        "output": "OK\nb",
+        "public": false
+      },
+      {
+        "input": "ADD tea 3\nGET tea\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "GET jam\nADD jam 4\nADD jam 2\nGET jam\n",
+        "output": "0\n6",
+        "public": false
+      },
+      {
+        "input": "ADD a 1\nADD b 8\nGET a\nGET b\n",
+        "output": "1\n8",
+        "public": false
+      },
+      {
+        "input": "GET missing\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD x 0\nGET x\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD tea 5\nTAKE tea 2\nGET tea\n",
+        "output": "OK\n3",
+        "public": false
+      },
+      {
+        "input": "TAKE jam 1\nGET jam\n",
+        "output": "NO\n0",
+        "public": false
+      },
+      {
+        "input": "ADD x 3\nTAKE x 3\nTAKE x 1\nGET x\n",
+        "output": "OK\nNO\n0",
+        "public": false
+      },
+      {
+        "input": "ADD x 1\nTAKE x 0\nGET x\n",
+        "output": "OK\n1",
+        "public": false
+      }
+    ],
+    "chapter": 0,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  },
+  {
+    "id": "pantry-4",
+    "title": "Pantry service / 04",
+    "topic": "Progressive",
+    "difficulty": "Hard",
+    "statement": "You are building a stock service for a small grocery. Each level extends the same service. ADD item n increases quantity by n; GET item prints current quantity (zero if absent). Also support TAKE item n: deduct n and print OK if sufficient, otherwise leave stock unchanged and print NO. Also support TOP k: print up to k positive-stock item names in descending quantity, breaking ties lexicographically. Print EMPTY when none. Also support SAVE name (replace or create a snapshot) and RESTORE name (copy saved quantities into live stock and print OK, or print NO if missing). Restoring must not mutate the snapshot.",
+    "inputFormat": "Read up to 1000 commands, one per line, until EOF. Names are lowercase ASCII words; quantities and k are nonnegative integers, with k \u2265 1.",
+    "outputFormat": "Print the requested response for each query, one per line. ADD and SAVE produce no output.",
+    "hint": "Use a map for quantities. Preserve earlier behavior as you extend the service.",
+    "tests": [
+      {
+        "input": "ADD a 2\nSAVE morning\nADD a 7\nRESTORE morning\nGET a\n",
+        "output": "OK\n2",
+        "public": true
+      },
+      {
+        "input": "RESTORE no\nGET a\n",
+        "output": "NO\n0",
+        "public": true
+      },
+      {
+        "input": "ADD a 2\nSAVE one\nTAKE a 2\nRESTORE one\nADD a 5\nRESTORE one\nGET a\n",
+        "output": "OK\nOK\nOK\n2",
+        "public": false
+      },
+      {
+        "input": "SAVE x\nADD a 3\nSAVE x\nADD a 5\nRESTORE x\nGET a\n",
+        "output": "OK\n3",
+        "public": false
+      },
+      {
+        "input": "ADD tea 3\nGET tea\n",
+        "output": "3",
+        "public": false
+      },
+      {
+        "input": "GET jam\nADD jam 4\nADD jam 2\nGET jam\n",
+        "output": "0\n6",
+        "public": false
+      },
+      {
+        "input": "ADD a 1\nADD b 8\nGET a\nGET b\n",
+        "output": "1\n8",
+        "public": false
+      },
+      {
+        "input": "GET missing\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD x 0\nGET x\n",
+        "output": "0",
+        "public": false
+      },
+      {
+        "input": "ADD tea 5\nTAKE tea 2\nGET tea\n",
+        "output": "OK\n3",
+        "public": false
+      },
+      {
+        "input": "TAKE jam 1\nGET jam\n",
+        "output": "NO\n0",
+        "public": false
+      },
+      {
+        "input": "ADD x 3\nTAKE x 3\nTAKE x 1\nGET x\n",
+        "output": "OK\nNO\n0",
+        "public": false
+      },
+      {
+        "input": "ADD x 1\nTAKE x 0\nGET x\n",
+        "output": "OK\n1",
+        "public": false
+      },
+      {
+        "input": "ADD b 4\nADD a 4\nADD c 8\nTOP 2\n",
+        "output": "c a",
+        "public": false
+      },
+      {
+        "input": "TOP 2\nADD a 1\nTAKE a 1\nTOP 5\n",
+        "output": "EMPTY\nOK\nEMPTY",
+        "public": false
+      },
+      {
+        "input": "ADD a 2\nADD b 1\nTOP 7\n",
+        "output": "a b",
+        "public": false
+      },
+      {
+        "input": "ADD c 3\nADD b 2\nTAKE c 3\nTOP 1\n",
+        "output": "OK\nb",
+        "public": false
+      }
+    ],
+    "chapter": 0,
+    "source": {
+      "type": "original",
+      "author": "CodeSyrup",
+      "rights": "original authored content"
+    }
+  }
+]
